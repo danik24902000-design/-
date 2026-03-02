@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MY BIO | Projects</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000000;
+            min-height: 100vh;
+            font-family: 'Arial', 'Helvetica', sans-serif;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            padding-top: 60px;
+        }
+
+        /* Language Switcher - правый верхний угол */
+        .language-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+            background: rgba(32, 33, 36, 0.9);
+            padding: 8px 15px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid #333;
+        }
+
+        .lang-btn {
+            background: none;
+            color: #b0b0b0;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            padding: 5px 12px;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .lang-btn.active {
+            color: #8774e1;
+            font-weight: bold;
+            background: rgba(135, 116, 225, 0.15);
+        }
+
+        /* Основной заголовок и Пепе */
+        .bio-line {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: nowrap;
+            white-space: nowrap;
+            margin-bottom: 50px;
+        }
+
+        .my-bio-title {
+            font-size: 6rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: transparent;
+            -webkit-text-stroke: 3px #888888;
+            text-stroke: 3px #888888;
+            text-shadow: 0 8px 25px rgba(136, 136, 136, 0.4);
+            line-height: 1;
+            margin: 0;
+            padding: 0;
+        }
+
+        #pepe-container {
+            width: 150px;
+            height: 150px;
+            cursor: pointer;
+            overflow: hidden;
+            border-radius: 12px;
+            margin-left: 20px;
+            flex-shrink: 0;
+        }
+
+        #pepe-video {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            -webkit-appearance: none;
+            appearance: none;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #pepe-container:hover #pepe-video {
+            transform: scale(1.05);
+            filter: brightness(1.1) contrast(1.1);
+        }
+
+        .projects-title {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: transparent;
+            -webkit-text-stroke: 2px #888888;
+            text-stroke: 2px #888888;
+            text-shadow: 0 8px 25px rgba(136, 136, 136, 0.4);
+            margin-bottom: 50px;
+            text-align: center;
+            line-height: 1;
+            width: 100%;
+        }
+
+        .projects-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            width: 90%;
+            max-width: 1200px;
+            margin-bottom: 100px;
+        }
+
+        .project-card {
+            background: transparent;
+            border-radius: 0;
+            width: 320px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: none;
+            border: none;
+            transition: all 0.4s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-number {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: transparent;
+            -webkit-text-stroke: 1.5px #8774e1;
+            text-stroke: 1.5px #8774e1;
+            text-shadow: 0 5px 15px rgba(135, 116, 225, 0.3);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .project-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #ffffff;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .project-description {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #b0b0b0;
+            margin-bottom: 30px;
+            min-height: 100px;
+        }
+
+        .project-button {
+            display: inline-block;
+            background: linear-gradient(90deg, #8774e1, #64b5f6);
+            color: white;
+            text-decoration: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .project-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(135, 116, 225, 0.5);
+        }
+
+        #custom-controls {
+            position: absolute;
+            bottom: 10px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            display: none;
+        }
+
+        .control-btn {
+            background: rgba(32, 33, 36, 0.95);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+            transition: background 0.2s;
+        }
+
+        .control-btn:hover {
+            background: rgba(135, 116, 225, 0.8);
+        }
+
+        @media (max-width: 1100px) {
+            .projects-container {
+                gap: 30px;
+            }
+            
+            .project-card {
+                width: 90%;
+                max-width: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .bio-line {
+                flex-direction: column;
+                text-align: center;
+                gap: 30px;
+                margin-bottom: 40px;
+            }
+            
+            #pepe-container {
+                margin-left: 0;
+            }
+            
+            .my-bio-title {
+                font-size: 4rem;
+            }
+            
+            .projects-title {
+                font-size: 2.2rem;
+            }
+            
+            .language-switcher {
+                top: 10px;
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <button class="lang-btn active" id="lang-en">EN</button>
+        <button class="lang-btn" id="lang-ru">RU</button>
+    </div>
+
+    <!-- Header and Pepe -->
+    <div class="bio-line">
+        <div class="my-bio-title">MY BIO</div>
+        <div id="pepe-container">
+            <video id="pepe-video" autoplay muted loop playsinline preload="auto">
+                <source src="pepe4.mp4" type="video/mp4">
+            </video>
+            <div id="custom-controls">
+                <button class="control-btn" id="play-btn">▶️</button>
+                <button class="control-btn" id="pause-btn">⏸️</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Projects Header -->
+    <h2 class="projects-title" data-en="MY PROJECTS" data-ru="МОИ ПРОЕКТЫ">MY PROJECTS</h2>
+
+    <!-- Projects Container -->
+    <div class="projects-container">
+        
+        <!-- Project 1 - Telegram Bot -->
+        <div class="project-card">
+            <span class="project-number" data-en="PROJECT 01" data-ru="ПРОЕКТ 01">PROJECT 01</span>
+            <h3 class="project-name" data-en="Sherlock Bot" data-ru="Бот Шерлок">Sherlock Bot</h3>
+            <p class="project-description" data-en="A smart Telegram bot with useful features and automation tools. Built to enhance Telegram experience with custom commands and utilities." 
+               data-ru="Умный Telegram-бот с полезными функциями и инструментами автоматизации. Создан для улучшения работы в Telegram с помощью пользовательских команд и утилит.">
+                A smart Telegram bot with useful features and automation tools. Built to enhance Telegram experience with custom commands and utilities.
+            </p>
+            <a href="https://t.me/sherlockpdlskbot" class="project-button" data-en="Open in Telegram" data-ru="Открыть в Telegram" target="_blank">Open in Telegram</a>
+        </div>
+
+        <!-- Project 2 - Bio Channel -->
+        <div class="project-card">
+            <span class="project-number" data-en="PROJECT 02" data-ru="ПРОЕКТ 02">PROJECT 02</span>
+            <h3 class="project-name" data-en="Bio Channel" data-ru="Bio Канал">Bio Channel</h3>
+            <p class="project-description" data-en="A curated Telegram channel featuring updates, insights, and personal content. Regular posts about projects, ideas, and creative work." 
+               data-ru="Курируемый Telegram-канал с обновлениями, идеями и личным контентом. Регулярные публикации о проектах, идеях и творческой работе.">
+                A curated Telegram channel featuring updates, insights, and personal content. Regular posts about projects, ideas, and creative work.
+            </p>
+            <a href="https://t.me/Bio_Pdlsks" class="project-button" data-en="Open Channel" data-ru="Открыть канал" target="_blank">Open Channel</a>
+        </div>
+
+        <!-- Project 3 - Placeholder -->
+        <div class="project-card">
+            <span class="project-number" data-en="PROJECT 03" data-ru="ПРОЕКТ 03">PROJECT 03</span>
+            <h3 class="project-name" data-en="Coming Soon" data-ru="Скоро">Coming Soon</h3>
+            <p class="project-description" data-en="This project is currently in development. Check back soon for updates on new features, tools, or creative endeavors." 
+               data-ru="Этот проект сейчас находится в разработке. Заходите позже, чтобы увидеть обновления о новых функциях, инструментах или творческих начинаниях.">
+                This project is currently in development. Check back soon for updates on new features, tools, or creative endeavors.
+            </p>
+            <a href="#" class="project-button" data-en="Coming Soon" data-ru="Скоро" 
+               onclick="alert(this.getAttribute('data-' + currentLang) === 'Coming Soon' ? 'This project is coming soon!' : 'Этот проект скоро появится!'); return false;">
+                Coming Soon
+            </a>
+        </div>
+        
+    </div>
+
+    <script>
+        // Текущий язык (по умолчанию английский)
+        let currentLang = 'en';
+        
+        // Элементы переключателя
+        const langEnBtn = document.getElementById('lang-en');
+        const langRuBtn = document.getElementById('lang-ru');
+        
+        // Функция смены языка
+        function changeLanguage(lang) {
+            currentLang = lang;
+            
+            // Обновляем активную кнопку
+            langEnBtn.classList.toggle('active', lang === 'en');
+            langRuBtn.classList.toggle('active', lang === 'ru');
+            
+            // Обновляем ВСЕ элементы с атрибутами data-en и data-ru
+            document.querySelectorAll('[data-en], [data-ru]').forEach(element => {
+                // Для элементов с атрибутом data-en/data-ru (текстовые элементы)
+                if (element.hasAttribute(`data-${lang}`)) {
+                    if (element.tagName === 'A') {
+                        // Для ссылок обновляем текст
+                        element.textContent = element.getAttribute(`data-${lang}`);
+                    } else {
+                        // Для остальных элементов
+                        element.textContent = element.getAttribute(`data-${lang}`);
+                    }
+                }
+            });
+            
+            // Обновляем title страницы
+            document.title = lang === 'en' ? 'MY BIO | Projects' : 'MY BIO | Проекты';
+        }
+        
+        // Обработчики кликов по кнопкам
+        langEnBtn.addEventListener('click', () => changeLanguage('en'));
+        langRuBtn.addEventListener('click', () => changeLanguage('ru'));
+        
+        // Код для управления видео (остаётся без изменений)
+        const pepeVideo = document.getElementById('pepe-video');
+        const pepeContainer = document.getElementById('pepe-container');
+        const customControls = document.getElementById('custom-controls');
+        const playBtn = document.getElementById('play-btn');
+        const pauseBtn = document.getElementById('pause-btn');
+
+        pepeContainer.addEventListener('click', function(event) {
+            if (event.target.classList.contains('control-btn')) return;
+
+            if (customControls.style.display === 'flex') {
+                customControls.style.display = 'none';
+            } else {
+                customControls.style.display = 'flex';
+                pepeVideo.pause();
+            }
+        });
+
+        playBtn.addEventListener('click', function() {
+            pepeVideo.play();
+            customControls.style.display = 'none';
+        });
+
+        pauseBtn.addEventListener('click', function() {
+            pepeVideo.pause();
+        });
+
+        document.addEventListener('click', function(event) {
+            if (!pepeContainer.contains(event.target)) {
+                customControls.style.display = 'none';
+            }
+        });
+    </script>
+
+</body>
+</html>
